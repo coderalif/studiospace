@@ -405,6 +405,8 @@ em { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-sty
   overflow: hidden;
   color: #fff;
   background: #0d130c;
+  display: flex;
+  flex-direction: column;
 }
 
 .hero-swiper {
@@ -424,13 +426,14 @@ em { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-sty
 
 .hero-content {
   position: relative;
-  z-index: 1;
-  height: 100%;
+  z-index: 2;
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  padding-bottom: 80px;
+  padding-top: 20px;
+  padding-bottom: 90px;
 }
 
 .hero-eyebrow {
@@ -472,8 +475,10 @@ em { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-sty
   font-size: 14px;
 }
 
+/* Bottom bar — absolute so it never pushes content */
 .hero-foot {
   position: absolute;
+  z-index: 3;
   bottom: 32px;
   left: 0;
   right: 0;
@@ -513,14 +518,16 @@ em { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-sty
 }
 .hero-scroll:hover { color: var(--lime); }
 
+/* Vertical slide counter */
 .hero-count {
   position: absolute;
-  right: max(40px, calc((100% - 1240px) / 2));
+  z-index: 3;
+  right: 36px;
   top: 50%;
   transform: translateY(-50%);
   writing-mode: vertical-rl;
   text-orientation: mixed;
-  color: rgba(255,255,255,.45);
+  color: rgba(255,255,255,.4);
   font-size: 10px;
   font-weight: 600;
   letter-spacing: 2px;
@@ -1891,4 +1898,5 @@ em { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-sty
     transition-duration: 0.01ms !important;
   }
 }
+
 
