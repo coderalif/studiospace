@@ -18,7 +18,6 @@ export function StudioCard({ studio, onUnsave }) {
       router.push(`/login?next=${encodeURIComponent("/saved-studios")}`);
       return;
     }
-
     setSaving(true);
     try {
       const result = await api(`/studios/${id}/saved`, {
@@ -37,44 +36,51 @@ export function StudioCard({ studio, onUnsave }) {
     }
   }
 
+  const ratingNum = Number(studio.rating || 0);
+
   return (
     <article className="studio-card">
       <Link className="studio-card-image" href={`/studios/${id}`}>
         <img src={imageUrl(studio)} alt={studio.title} loading="lazy" />
         <span className="category-pill">{studio.category}</span>
-        <span className="rating-pill">
-          <Star size={13} fill="currentColor" />{" "}
-          {Number(studio.rating || 0).toFixed(1)}
-        </span>
+        {ratingNum > 0 && (
+          <span className="rating-pill">
+            <Star size={11} fill="currentColor" />{" "}
+            {ratingNum.toFixed(1)}
+          </span>
+        )}
       </Link>
+
       <button
         className={`save-studio-button ${isSaved ? "is-saved" : ""}`}
         type="button"
         onClick={toggleSaved}
         disabled={saving}
-        title={isSaved ? "Saved in wishlist" : "Save to wishlist"}
+        title={isSaved ? "Saved" : "Save to wishlist"}
         aria-label={
           isSaved
-            ? `Remove ${studio.title} from saved studios`
+            ? `Remove ${studio.title} from saved`
             : `Save ${studio.title}`
         }
         aria-pressed={isSaved}
       >
-        <Heart size={17} fill={isSaved ? "currentColor" : "none"} />
+        <Heart size={15} fill={isSaved ? "currentColor" : "none"} />
       </button>
+
       <div className="studio-card-body">
         <div className="studio-card-title-row">
           <h3>
             <Link href={`/studios/${id}`}>{studio.title}</Link>
           </h3>
-          <ArrowUpRight size={17} className="card-arrow" />
+          <ArrowUpRight size={16} className="card-arrow" />
         </div>
         <p className="studio-location">
-          <MapPin size={14} /> {studio.location}
+          <MapPin size={12} /> {studio.location}
         </p>
         <div className="studio-card-bottom">
           <span>
-            <strong>${money(studio.hourlyRate)}</strong> / hr
+            <strong>${money(studio.hourlyRate)}</strong>
+            <span style={{ fontSize: "10px", marginLeft: "2px" }}>/hr</span>
           </span>
           <Link className="card-view-link" href={`/studios/${id}`}>
             View Details
@@ -85,7 +91,6 @@ export function StudioCard({ studio, onUnsave }) {
   );
 }
 
-// Keep the card layout visible while the studio request is still in flight.
 export function StudioCardSkeleton() {
   return (
     <div className="studio-card skeleton-card" aria-hidden="true">

@@ -16,6 +16,7 @@ import {
   Sparkles,
   Users,
   Video,
+  Star,
 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Swiper, SwiperSlide } from "swiper/react";
@@ -35,7 +36,7 @@ const slides = [
         your <em>next big idea.</em>
       </>
     ),
-    copy: "The right space changes everything. Find a creative home base for the work you can’t wait to make.",
+    copy: "The right space changes everything. Find a creative home base for the work you can't wait to make.",
     image:
       "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=2200&q=90",
     tag: "Spaces made for making",
@@ -108,6 +109,13 @@ const categories = [
   },
 ];
 
+const stats = [
+  { value: "500+", label: "Creative Studios" },
+  { value: "12k+", label: "Bookings Made" },
+  { value: "98%", label: "Host Satisfaction" },
+  { value: "50+", label: "Cities Worldwide" },
+];
+
 export default function HomePage() {
   const [activeSlide, setActiveSlide] = useState(0);
   const [heroSwiper, setHeroSwiper] = useState(null);
@@ -124,20 +132,16 @@ export default function HomePage() {
 
   return (
     <>
-      {/* Banner / Hero Slider */}
+      {/* ── Hero Slider ───────────────────────────────────────── */}
       <section className="hero">
         <Swiper
           className="hero-swiper"
           modules={[A11y, Autoplay, EffectFade]}
           effect="fade"
           fadeEffect={{ crossFade: true }}
-          autoplay={{
-            delay: 6500,
-            disableOnInteraction: false,
-            pauseOnMouseEnter: true,
-          }}
+          autoplay={{ delay: 6500, disableOnInteraction: false, pauseOnMouseEnter: true }}
           loop
-          speed={800}
+          speed={900}
           onSwiper={setHeroSwiper}
           onSlideChange={(swiper) => setActiveSlide(swiper.realIndex)}
           aria-label="Featured StudioSpace highlights"
@@ -147,12 +151,13 @@ export default function HomePage() {
               <div
                 className="hero-slide"
                 style={{
-                  backgroundImage: `linear-gradient(90deg, rgba(20,25,20,.75), rgba(20,25,20,.20) 70%), url("${slide.image}")`,
+                  backgroundImage: `linear-gradient(100deg, rgba(10,15,10,.82) 0%, rgba(10,15,10,.35) 60%, rgba(10,15,10,.15) 100%), url("${slide.image}")`,
                 }}
               />
             </SwiperSlide>
           ))}
         </Swiper>
+
         <div className="hero-content page-container">
           <span className="eyebrow hero-eyebrow">
             <span className="eyebrow-dot" /> {slides[activeSlide].eyebrow}
@@ -161,14 +166,14 @@ export default function HomePage() {
           <p>{slides[activeSlide].copy}</p>
           <div className="hero-actions">
             <Link href="/studios" className="button button-lime">
-              Explore studios <ArrowRight size={17} />
+              Explore Studios <ArrowRight size={16} />
             </Link>
             <Link href="/add-studio" className="button button-glass">
-              Host your space <ArrowUpRight size={16} />
+              Host Your Space <ArrowUpRight size={15} />
             </Link>
           </div>
           <div className="hero-foot">
-            <div className="slide-controls" aria-label="Choose hero slide">
+            <div className="slide-controls" aria-label="Choose slide">
               {slides.map((slide, index) => (
                 <button
                   key={slide.eyebrow}
@@ -178,21 +183,36 @@ export default function HomePage() {
                 />
               ))}
             </div>
-            <span>{slides[activeSlide].tag}</span>
+            <span style={{ fontSize: "10px", letterSpacing: "1px" }}>
+              {slides[activeSlide].tag}
+            </span>
             <a href="#featured" className="hero-scroll">
-              Scroll to explore <ArrowDown size={15} />
+              Scroll to explore <ArrowDown size={14} />
             </a>
           </div>
         </div>
+
         <div className="hero-count">
           <span>0{activeSlide + 1}</span> / 0{slides.length}
         </div>
       </section>
 
-      {/* Trust Strip */}
+      {/* ── Stats Strip ───────────────────────────────────────── */}
+      <section className="stats-strip">
+        <div className="page-container stats-inner">
+          {stats.map((stat) => (
+            <div className="stat-item" key={stat.label}>
+              <strong>{stat.value}</strong>
+              <span>{stat.label}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── Trust Strip ───────────────────────────────────────── */}
       <section className="trust-strip">
         <div className="page-container trust-inner">
-          <span>Independent spaces, extraordinary work.</span>
+          <span>Independent spaces. Extraordinary work.</span>
           <div>
             <span>PHOTO</span>
             <span>FILM</span>
@@ -203,11 +223,8 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Featured Studios */}
-      <section
-        className="section section-featured page-container"
-        id="featured"
-      >
+      {/* ── Featured Studios ──────────────────────────────────── */}
+      <section className="section section-featured page-container" id="featured">
         <div className="section-heading">
           <div>
             <span className="eyebrow">Good places, good energy</span>
@@ -216,13 +233,14 @@ export default function HomePage() {
             </h2>
           </div>
           <Link href="/studios" className="text-link">
-            Explore all spaces <ArrowUpRight size={17} />
+            All spaces <ArrowUpRight size={16} />
           </Link>
         </div>
+
         {loadError ? (
           <div className="inline-error">
             Studios could not load: {loadError}.{" "}
-            <Link href="/studios">Try the full studio directory</Link>
+            <Link href="/studios">Try the full directory</Link>
           </div>
         ) : loading ? (
           <div className="studio-grid">
@@ -241,19 +259,16 @@ export default function HomePage() {
             <Aperture size={28} />
             <div>
               <strong>The first great space is waiting to be listed.</strong>
-              <p>
-                Know a studio? Make this the place where someone’s next idea
-                comes to life.
-              </p>
+              <p>Know a studio? Make this the place where someone's next idea comes to life.</p>
             </div>
             <Link href="/add-studio" className="button button-dark">
-              List a studio <ArrowRight size={16} />
+              List a studio <ArrowRight size={15} />
             </Link>
           </div>
         )}
       </section>
 
-      {/* Browse by Studio Categories */}
+      {/* ── Categories ────────────────────────────────────────── */}
       <section className="section section-categories">
         <div className="page-container">
           <div className="section-heading category-heading">
@@ -263,44 +278,41 @@ export default function HomePage() {
                 What are you <em>making today?</em>
               </h2>
             </div>
-            <p>Every craft has its own rhythm. Find a room that gets yours.</p>
+            <p className="category-heading-desc">
+              Every craft has its own rhythm. Find a room that gets yours.
+            </p>
           </div>
           <div className="category-grid">
-            {categories.map(
-              ({ title, query, icon: Icon, image, note }, index) => (
-                <Link
-                  className={`category-card category-card-${index + 1}`}
-                  key={title}
-                  href={`/studios?category=${encodeURIComponent(query)}`}
-                >
-                  <img
-                    src={`https://images.unsplash.com/${image}?auto=format&fit=crop&w=900&q=85`}
-                    alt=""
-                    loading="lazy"
-                  />
-                  <span className="category-card-shade" />
-                  <span className="category-icon">
-                    <Icon size={18} />
-                  </span>
-                  <span className="category-copy">
-                    <small>{note}</small>
-                    <strong>{title}</strong>
-                  </span>
-                  <span className="category-arrow">
-                    <ArrowUpRight size={17} />
-                  </span>
-                </Link>
-              ),
-            )}
+            {categories.map(({ title, query, icon: Icon, image, note }, index) => (
+              <Link
+                className={`category-card category-card-${index + 1}`}
+                key={title}
+                href={`/studios?category=${encodeURIComponent(query)}`}
+              >
+                <img
+                  src={`https://images.unsplash.com/${image}?auto=format&fit=crop&w=900&q=85`}
+                  alt=""
+                  loading="lazy"
+                />
+                <span className="category-card-shade" />
+                <span className="category-icon">
+                  <Icon size={17} />
+                </span>
+                <span className="category-copy">
+                  <small>{note}</small>
+                  <strong>{title}</strong>
+                </span>
+                <span className="category-arrow">
+                  <ArrowUpRight size={16} />
+                </span>
+              </Link>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* How Booking Works */}
-      <section
-        className="section editorial-section page-container"
-        id="how-it-works"
-      >
+      {/* ── How It Works ──────────────────────────────────────── */}
+      <section className="section editorial-section page-container" id="how-it-works">
         <div className="editorial-image">
           <img
             src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1300&q=90"
@@ -308,7 +320,7 @@ export default function HomePage() {
             loading="lazy"
           />
           <span className="image-note">
-            <Sparkles size={16} /> Good work starts somewhere.
+            <Sparkles size={14} /> Good work starts somewhere.
           </span>
         </div>
         <div className="editorial-copy">
@@ -319,109 +331,137 @@ export default function HomePage() {
             Find your <em>flow.</em>
           </h2>
           <p>
-            From finding the perfect room to wrapping your shoot, our 4-step
+            From finding the perfect room to wrapping your shoot, our four-step
             process makes studio booking effortless.
           </p>
           <div className="editorial-points">
             <div>
               <span>01</span>
               <p>
-                <strong>1. Discover Spaces</strong>Explore curated cyc walls,
+                <strong>Discover Spaces</strong>Explore curated studios — cyclorama walls,
                 sound stages, podcast lounges, and music suites.
               </p>
             </div>
             <div>
               <span>02</span>
               <p>
-                <strong>2. Select Shoot Hours</strong>Choose your preferred date
-                and shoot hours with clear, transparent rates.
+                <strong>Select Your Hours</strong>Choose your preferred date and
+                shoot hours with clear, transparent rates.
               </p>
             </div>
             <div>
               <span>03</span>
               <p>
-                <strong>3. Book Instantly</strong>Send a booking request with
+                <strong>Book Instantly</strong>Send a booking request with
                 built-in double-booking prevention.
               </p>
             </div>
             <div>
               <span>04</span>
               <p>
-                <strong>4. Create &amp; Produce</strong>Check in, connect with
-                your host, and bring your creative project to life.
+                <strong>Create &amp; Produce</strong>Check in, connect with your
+                host, and bring your creative project to life.
               </p>
             </div>
           </div>
           <Link href="/studios" className="button button-dark">
-            Find your next space <ArrowRight size={16} />
+            Find your next space <ArrowRight size={15} />
           </Link>
         </div>
       </section>
 
-      {/* Host Guarantee & Creator Support */}
-      <section
-        className="section guarantee-section page-container"
-        id="about-us"
-      >
+      {/* ── Guarantee ─────────────────────────────────────────── */}
+      <section className="section guarantee-section page-container" id="about-us">
         <div className="section-heading">
           <div>
-            <span className="eyebrow">
-              Host Guarantee &amp; Creator Support
-            </span>
+            <span className="eyebrow">Host Guarantee &amp; Creator Support</span>
             <h2>
               Confidence in <em>every booking.</em>
             </h2>
           </div>
           <p className="guarantee-intro">
-            Platform assurances designed to keep hosts, creators, and gear
-            protected.
+            Platform assurances designed to keep hosts, creators, and gear protected.
           </p>
         </div>
         <div className="guarantee-grid">
           <div className="guarantee-item">
-            <div className="guarantee-icon">
-              <ShieldCheck size={22} />
-            </div>
+            <div className="guarantee-icon"><ShieldCheck size={20} /></div>
             <h3>Liability Protection</h3>
-            <p>
-              Coverage protecting hosts and guests against accidental property
-              damages during production sessions.
-            </p>
+            <p>Coverage protecting hosts and guests against accidental property damages during production sessions.</p>
           </div>
           <div className="guarantee-item">
-            <div className="guarantee-icon">
-              <Users size={22} />
-            </div>
+            <div className="guarantee-icon"><Users size={20} /></div>
             <h3>Verified Profiles</h3>
-            <p>
-              Verified hosts, identity checks, and authentic community reviews
-              for transparent collaborations.
-            </p>
+            <p>Verified hosts, identity checks, and authentic community reviews for transparent collaborations.</p>
           </div>
           <div className="guarantee-item">
-            <div className="guarantee-icon">
-              <Video size={22} />
-            </div>
+            <div className="guarantee-icon"><Video size={20} /></div>
             <h3>Equipment Safety</h3>
-            <p>
-              Clear workspace security guidelines and deposit protections for
-              high-end cinema and audio gear.
-            </p>
+            <p>Clear workspace security guidelines and deposit protections for high-end cinema and audio gear.</p>
           </div>
           <div className="guarantee-item">
-            <div className="guarantee-icon">
-              <LifeBuoy size={22} />
-            </div>
+            <div className="guarantee-icon"><LifeBuoy size={20} /></div>
             <h3>24/7 Host Support</h3>
-            <p>
-              Round-the-clock support standing by to help with questions,
-              rescheduling, or shoot-day assistance.
-            </p>
+            <p>Round-the-clock support standing by to help with questions, rescheduling, or shoot-day assistance.</p>
           </div>
         </div>
       </section>
 
-      {/* Host Callout Section */}
+      {/* ── Testimonials ──────────────────────────────────────── */}
+      <section className="section testimonials-section">
+        <div className="page-container">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">What our community says</span>
+              <h2>
+                Real people, <em>real results.</em>
+              </h2>
+            </div>
+          </div>
+          <div className="testimonials-grid">
+            {[
+              {
+                quote: "Found the most incredible light-filled photo studio in Brooklyn. The booking process was seamless and the host was phenomenal.",
+                name: "Priya Sharma",
+                role: "Commercial Photographer",
+                stars: 5,
+              },
+              {
+                quote: "We produced an entire album here. The music suite had everything we needed — perfect acoustics, great gear, zero hassle.",
+                name: "Marcus Webb",
+                role: "Music Producer",
+                stars: 5,
+              },
+              {
+                quote: "My podcast went from bedroom quality to broadcast-ready overnight. StudioSpace changed everything for my brand.",
+                name: "Leila Osei",
+                role: "Podcast Host",
+                stars: 5,
+              },
+            ].map((t) => (
+              <div className="testimonial-card" key={t.name}>
+                <div className="testimonial-stars">
+                  {Array.from({ length: t.stars }).map((_, i) => (
+                    <Star key={i} size={13} fill="currentColor" />
+                  ))}
+                </div>
+                <p>&ldquo;{t.quote}&rdquo;</p>
+                <div className="testimonial-author">
+                  <div className="testimonial-avatar">
+                    {t.name.slice(0, 1)}
+                  </div>
+                  <div>
+                    <strong>{t.name}</strong>
+                    <small>{t.role}</small>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Host CTA ──────────────────────────────────────────── */}
       <section className="host-cta">
         <div className="host-cta-image" />
         <div className="host-cta-content page-container">
@@ -442,7 +482,7 @@ export default function HomePage() {
               in the world.
             </p>
             <Link href="/add-studio" className="button button-lime">
-              Become a host <ArrowRight size={17} />
+              Become a Host <ArrowRight size={16} />
             </Link>
           </div>
         </div>

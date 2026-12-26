@@ -4,9 +4,10 @@ import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
 
 export const metadata = {
-  title: "StudioSpace — Make room for your next big idea",
+  title: "StudioSpace — Premium Creative Studio Booking",
   description:
-    "Discover and book distinctive creative studios, production spaces, and places to make something memorable.",
+    "Discover and book world-class creative studios, production spaces, and distinctive venues for photography, film, music, and more.",
+  keywords: "studio booking, creative space, photo studio, music studio, podcast studio, film stage",
 };
 
 export default function RootLayout({ children }) {

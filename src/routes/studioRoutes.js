@@ -65,9 +65,14 @@ function studioFields(body = {}) {
   if (
     amenities !== undefined &&
     (!Array.isArray(amenities) ||
-      amenities.some((item) => typeof item !== "string"))
+      amenities.length > 30 ||
+      amenities.some(
+        (item) => typeof item !== "string" || item.trim().length > 60,
+      ))
   ) {
-    return { error: "Amenities must be a list of text values." };
+    return {
+      error: "Amenities must be up to 30 short text values (60 chars max each).",
+    };
   }
 
   // Build a clean allow-list instead of saving arbitrary fields from the request.
@@ -93,6 +98,7 @@ router.get("/featured", async (req, res) => {
     .limit(6)
     .populate("owner", "name photoURL");
 
+  res.set("Cache-Control", "public, max-age=30, stale-while-revalidate=60");
   return res.json({ studios });
 });
 
@@ -138,14 +144,15 @@ router.get("/", async (req, res) => {
   }
 
   if (typeof req.query.location === "string" && req.query.location.trim()) {
+    const locationQuery = req.query.location.trim().slice(0, 100);
     filter.location = {
-      $regex: escapeRegex(req.query.location.trim()),
+      $regex: escapeRegex(locationQuery),
       $options: "i",
     };
   }
 
   if (typeof req.query.search === "string" && req.query.search.trim()) {
-    const search = escapeRegex(req.query.search.trim());
+    const search = escapeRegex(req.query.search.trim().slice(0, 100));
     filter.$or = [
       { title: { $regex: search, $options: "i" } },
       { location: { $regex: search, $options: "i" } },
@@ -163,6 +170,7 @@ router.get("/", async (req, res) => {
     Studio.countDocuments(filter),
   ]);
 
+  res.set("Cache-Control", "public, max-age=30, stale-while-revalidate=60");
   return res.json({
     studios,
     pagination: { page, limit, total, pages: Math.ceil(total / limit) },
