@@ -172,28 +172,29 @@ export default function HomePage() {
               Host Your Space <ArrowUpRight size={15} />
             </Link>
           </div>
-          <div className="hero-foot">
-            <div className="slide-controls" aria-label="Choose slide">
-              {slides.map((slide, index) => (
-                <button
-                  key={slide.eyebrow}
-                  className={index === activeSlide ? "active" : ""}
-                  onClick={() => heroSwiper?.slideToLoop(index)}
-                  aria-label={`Show slide ${index + 1}`}
-                />
-              ))}
-            </div>
-            <span style={{ fontSize: "10px", letterSpacing: "1px" }}>
-              {slides[activeSlide].tag}
-            </span>
-            <a href="#featured" className="hero-scroll">
-              Scroll to explore <ArrowDown size={14} />
-            </a>
-          </div>
         </div>
 
-        <div className="hero-count">
-          <span>0{activeSlide + 1}</span> / 0{slides.length}
+        {/* Bottom bar — slide dots · tag · scroll */}
+        <div className="hero-foot">
+          <div className="slide-controls" aria-label="Choose slide">
+            {slides.map((slide, index) => (
+              <button
+                key={slide.eyebrow}
+                className={index === activeSlide ? "active" : ""}
+                onClick={() => heroSwiper?.slideToLoop(index)}
+                aria-label={`Show slide ${index + 1}`}
+              />
+            ))}
+          </div>
+          <span className="hero-foot-tag">{slides[activeSlide].tag}</span>
+          <a href="#featured" className="hero-scroll">
+            Scroll <ArrowDown size={13} />
+          </a>
+        </div>
+
+        {/* Vertical slide counter */}
+        <div className="hero-count" aria-hidden="true">
+          <span>0{activeSlide + 1}</span>&nbsp;/&nbsp;0{slides.length}
         </div>
       </section>
 
